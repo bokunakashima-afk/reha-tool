@@ -1361,15 +1361,155 @@ function renderPatients() {
 
         </div>
 
-        <div class="field"></div>
+        <div class="field">
 
-        <p class="field-note">※ どちらか一方の入力でOKです。両方入力した場合は発症日を優先します。</p>
+          <label>入院日（転院なら前の病院の入院日）</label>
+
+          <input type="date" id="adm_${id}">
+
+        </div>
+
+        <p class="field-note">※ 発症日とリハ開始日は、どちらか一方の入力でOKです。両方入力した場合は発症日を優先します。</p>
+
+        <p class="field-note" style="margin-top:2px;">※ 入院日：早期リハ加算（入院から14日間）の期限用。転院は前の病院の入院日（新たな疾患での転院・再入院は、転院日・再入院日）。</p>
 
       </div>
 
     </div>
 
   `).join('');
+
+}
+
+
+
+function earlyRehabRows(admVal, today) {
+
+  const [y, m, d] = admVal.split('-').map(Number);
+
+  const adm = new Date(y, m - 1, d);
+
+  const end = new Date(y, m - 1, d + 13);
+
+  const dayNo = Math.round((today - adm) / 86400000) + 1;
+
+  const f = x => `${x.getFullYear()}年${x.getMonth() + 1}月${x.getDate()}日`;
+
+  let status, cls;
+
+  if (dayNo < 1) { status = '入院日が今日より先です'; cls = 'warn'; }
+
+  else if (dayNo <= 3) { status = `入院${dayNo}日目：60点/単位（1〜3日目）`; cls = 'ok'; }
+
+  else if (dayNo <= 14) { status = `入院${dayNo}日目：25点/単位（4〜14日目）、` + (dayNo === 14 ? '本日が最終日' : `あと${14 - dayNo}日`); cls = 'ok'; }
+
+  else { status = `入院${dayNo}日目：算定期間は終了`; cls = 'warn'; }
+
+  return `
+
+          <div class="result-row">
+
+            <span class="rl">早期加算の期限</span>
+
+            <span class="rv mono">${f(end)}（14日目）</span>
+
+          </div>
+
+          <div class="result-row">
+
+            <span class="rl">今日（早期）</span>
+
+            <span class="rv ${cls}">${status}</span>
+
+          </div>`;
+
+}
+
+
+
+// 休日リハ加算：起算日から30日目まで（心大血管・呼吸器は「発症等から7日目」と「治療開始日」の早い方が起算日）
+
+function holidayRows(disease, onsetVal, startVal, today) {
+
+  const pd = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
+
+  const f = x => `${x.getFullYear()}年${x.getMonth() + 1}月${x.getDate()}日`;
+
+  const seven = (disease === '心大血管疾患' || disease === '呼吸器疾患');
+
+  let base, how;
+
+  if (seven) {
+
+    const o = onsetVal ? pd(onsetVal) : null;
+
+    const st = startVal ? pd(startVal) : null;
+
+    const o7 = o ? new Date(o.getFullYear(), o.getMonth(), o.getDate() + 6) : null;
+
+    if (o7 && st) { if (st < o7) { base = st; how = 'リハ開始日'; } else { base = o7; how = '発症から7日目'; } }
+
+    else if (o7) { base = o7; how = '発症から7日目'; }
+
+    else { base = st; how = 'リハ開始日の目安'; }
+
+  } else if (onsetVal) { base = pd(onsetVal); how = '発症日・手術日'; }
+
+  else { base = pd(startVal); how = 'リハ開始日の目安'; }
+
+  const end = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 29);
+
+  const n = Math.round((today - base) / 86400000) + 1;
+
+  let status, cls;
+
+  if (n < 1) { status = '起算日はまだ先です'; cls = ''; }
+
+  else if (n <= 30) { status = `起算日から${n}日目、` + (n === 30 ? '本日が最終日' : `あと${30 - n}日`); cls = 'ok'; }
+
+  else { status = `起算日から${n}日目：算定期間は終了`; cls = 'warn'; }
+
+  return `
+
+          <div class="result-row">
+
+            <span class="rl">休日加算の起算日</span>
+
+            <span class="rv mono">${f(base)}（${how}）</span>
+
+          </div>
+
+          <div class="result-row">
+
+            <span class="rl">休日加算の期限</span>
+
+            <span class="rv mono">${f(end)}（30日目）</span>
+
+          </div>
+
+          <div class="result-row">
+
+            <span class="rl">今日（休日）</span>
+
+            <span class="rv ${cls}">${status}</span>
+
+          </div>`;
+
+}
+
+
+
+function addonNote(hasEarly, hasHoliday) {
+
+  const links = [];
+
+  if (hasEarly) links.push('<a href="articles/souki-reha-kazan.html">早期リハ加算</a>');
+
+  if (hasHoliday) links.push('<a href="articles/kyujitsu-reha-kazan.html">休日リハ加算</a>');
+
+  return `
+
+          <div style="font-size:11px;color:var(--text3);margin-top:6px;line-height:1.6;">※ 慢性疾患等は、手術・急性増悪がないと加算は算定できません（廃用症候群を除く）。日数は、起算日を1日目として数えています。${hasHoliday ? '<br>※ 休日加算の対象は、入院中の患者の土日祝・年末年始（12/29〜1/3）です。' : ''}<br>解説：${links.join('・')}</div>`;
 
 }
 
@@ -1407,11 +1547,37 @@ function calcAll() {
 
     const limit = LIMITS[disease];
 
+    const admVal = document.getElementById('adm_' + id).value;
+
 
 
     if (!onsetVal && !startVal) {
 
-      html += `<div class="result-card"><div class="empty-state">${name}：発症日またはリハ開始日を入力してください</div></div>`;
+      if (admVal) {
+
+        html += `
+
+      <div class="result-card status-ok">
+
+        <div class="result-head">
+
+          <span class="result-name">${name}</span>
+
+          <span class="badge badge-info">早期リハ加算のみ</span>
+
+        </div>
+
+        <div class="result-rows">${earlyRehabRows(admVal, today)}${addonNote(true, false)}
+
+        </div>
+
+      </div>`;
+
+      } else {
+
+        html += `<div class="result-card"><div class="empty-state">${name}：発症日またはリハ開始日を入力してください（早期リハ加算だけなら入院日）</div></div>`;
+
+      }
 
       return;
 
@@ -1516,6 +1682,12 @@ function calcAll() {
             <span class="rv mono">${startDiff}日後</span>
 
           </div>` : ''}
+
+          ${admVal ? earlyRehabRows(admVal, today) : ''}
+
+          ${holidayRows(disease, onsetVal, startVal, today)}
+
+          ${addonNote(!!admVal, true)}
 
         </div>
 
