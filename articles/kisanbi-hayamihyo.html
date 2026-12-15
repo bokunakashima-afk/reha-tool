@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><script async src="https://www.googletagmanager.com/gtag/js?id=G-YJLTBSGZ21"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YJLTBSGZ21');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>疾患別リハの起算日 早見表｜算定日数・早期・初期・急性期・休日加算（令和8年6月〜） | リハツール</title>
+<meta name="description" content="疾患別リハビリの起算日を1枚で整理。算定日数（150日・90日・180日・120日）と、早期・初期・急性期・休日リハ加算の起算日を、心大血管・呼吸器・脳血管・運動器・廃用症候群ごとに、告示の条文で確認できる早見表です。">
+<link rel="icon" href="/images/icon.png" type="image/png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8914761943441290" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.updated { font-size: 12px; color: var(--text3); margin-bottom: 24px; display: block; }
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  padding: 2px 10px; border-radius: 20px; margin-bottom: 16px;
+  background: var(--danger-light); color: var(--danger);
+}
+.article-body h2 {
+  font-size: 17px; font-weight: 700; color: var(--accent);
+  border-left: 4px solid var(--accent); padding-left: 12px;
+  margin: 36px 0 16px;
+}
+.article-body h3 {
+  font-size: 15px; font-weight: 700; color: var(--text);
+  margin: 24px 0 10px;
+}
+.article-body p { font-size: 14px; color: var(--text); line-height: 1.9; margin-bottom: 16px; }
+.article-body ul, .article-body ol { font-size: 14px; padding-left: 24px; margin-bottom: 16px; }
+.article-body li { margin-bottom: 8px; line-height: 1.8; }
+.summary-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; margin: 20px 0;
+}
+.summary-card table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.summary-card td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.summary-card tr:last-child td { border-bottom: none; }
+.summary-card td:first-child { font-weight: 700; color: var(--accent); white-space: nowrap; width: 120px; }
+.data-table {
+  width: 100%; border-collapse: collapse; margin: 16px 0;
+  font-size: 13px; background: var(--surface);
+  border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
+}
+.data-table th { background: var(--accent); color: #fff; padding: 10px 12px; text-align: left; font-weight: 600; font-size: 12px; }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13px; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table .highlight { background: var(--accent-light); font-weight: 600; }
+.note-box {
+  border-radius: var(--radius); padding: 16px 18px; margin: 20px 0;
+  font-size: 13px; line-height: 1.8;
+}
+.note-box.warn { background: var(--warn-light); border-left: 4px solid var(--warn); }
+.note-box.info { background: var(--info-light); border-left: 4px solid var(--info); }
+.note-box.danger { background: var(--danger-light); border-left: 4px solid var(--danger); }
+.note-box .note-title { font-weight: 700; margin-bottom: 8px; }
+.note-box.warn .note-title { color: var(--warn); }
+.note-box.info .note-title { color: var(--info); }
+.note-box.danger .note-title { color: var(--danger); }
+.note-box ul { padding-left: 20px; margin-bottom: 0; }
+.note-box li { margin-bottom: 6px; }
+.flowchart {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; margin: 20px 0;
+}
+.flowchart .fc-title {
+  font-size: 13px; font-weight: 700; color: var(--accent);
+  margin-bottom: 16px; text-align: center;
+}
+.fc-question {
+  background: var(--info-light); border: 1px solid var(--info);
+  border-radius: 6px; padding: 10px 14px; margin: 8px 0;
+  font-size: 13px; font-weight: 600; color: var(--info); text-align: center;
+}
+.fc-row { display: flex; gap: 8px; align-items: stretch; margin: 4px 0; }
+.fc-yes, .fc-no {
+  flex: 1; border-radius: 6px; padding: 8px 10px;
+  font-size: 12px; text-align: center;
+}
+.fc-yes { background: var(--accent-light); border: 1px solid var(--accent); color: var(--accent); }
+.fc-no { background: var(--danger-light); border: 1px solid var(--danger); color: var(--danger); }
+.fc-branch { flex: 1; border-radius: 6px; padding: 8px 10px; font-size: 12px; text-align: center; background: var(--info-light); border: 1px solid var(--info); color: var(--info); }
+.fc-label { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+.fc-arrow { text-align: center; color: var(--text3); font-size: 18px; margin: 2px 0; }
+.fc-end-ok {
+  background: var(--accent); color: #fff; border-radius: 6px;
+  padding: 10px 14px; font-size: 13px; font-weight: 700; text-align: center; margin: 8px 0;
+}
+.calc-box {
+  background: var(--accent-light); border: 1px solid var(--accent);
+  border-radius: var(--radius); padding: 18px 20px; margin: 16px 0;
+}
+.calc-box .calc-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+.calc-box table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.calc-box td { padding: 6px 10px; border-bottom: 1px solid var(--accent); }
+.calc-box tr:last-child td { border-bottom: none; font-weight: 700; }
+.calc-box td:last-child { text-align: right; font-weight: 600; }
+.accent-box {
+  background: var(--accent-light); border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 18px; margin: 20px 0; font-size: 14px; line-height: 1.9;
+}
+.references {
+  background: var(--surface2); border-radius: var(--radius);
+  padding: 18px; margin-top: 36px;
+}
+.references .ref-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.references ul { padding-left: 20px; }
+.references li { font-size: 12px; color: var(--text2); margin-bottom: 6px; line-height: 1.7; }
+.related-section { margin-top: 36px; }
+.related-section .section-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+.related-card {
+  display: block; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px;
+  text-decoration: none; transition: border-color 0.2s;
+}
+.related-card:hover { border-color: var(--accent); }
+.related-card .related-name { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.related-card .related-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+@media screen and (min-width: 768px) {
+  .article-body h2 { font-size: 20px; }
+  .article-body h3 { font-size: 17px; }
+  .article-body p { font-size: 16px; }
+  .article-body ul, .article-body ol { font-size: 16px; }
+  .updated { font-size: 14px; }
+  .tag { font-size: 13px; }
+  .summary-card table { font-size: 15px; }
+  .data-table { font-size: 15px; }
+  .data-table th { font-size: 14px; }
+  .data-table td { font-size: 15px; }
+  .note-box { font-size: 15px; }
+  .flowchart .fc-title { font-size: 15px; }
+  .fc-question { font-size: 15px; }
+  .fc-yes, .fc-no { font-size: 14px; }
+  .fc-branch { font-size: 14px; }
+  .fc-label { font-size: 13px; }
+  .fc-arrow { font-size: 20px; }
+  .fc-end-ok { font-size: 15px; }
+  .calc-box .calc-title { font-size: 15px; }
+  .calc-box table { font-size: 15px; }
+  .accent-box { font-size: 16px; }
+  .references .ref-title { font-size: 15px; }
+  .references li { font-size: 14px; }
+  .related-section .section-title { font-size: 17px; }
+  .related-card .related-name { font-size: 16px; }
+  .related-card .related-desc { font-size: 14px; }
+  .references li a { font-size: 14px; }
+}
+.references a, .references li { overflow-wrap: anywhere; word-break: break-word; }
+</style>
+<link rel="canonical" href="https://reha-tool.jp/articles/kisanbi-hayamihyo.html">
+<meta property="og:title" content="疾患別リハの起算日 早見表｜算定日数・早期・初期・急性期・休日加算（令和8年6月〜）">
+<meta property="og:description" content="疾患別リハビリの起算日を1枚で整理。算定日数（150日・90日・180日・120日）と、早期・初期・急性期・休日リハ加算の起算日を、心大血管・呼吸器・脳血管・運動器・廃用症候群ごとに、告示の条文で確認できる早見表です。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://reha-tool.jp/articles/kisanbi-hayamihyo.html">
+<meta property="og:image" content="https://reha-tool.jp/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://reha-tool.jp/img/og-image.png">
+<script src="/track-links.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://reha-tool.jp/" },
+    { "@type": "ListItem", "position": 2, "name": "解説記事一覧", "item": "https://reha-tool.jp/articles/index.html" },
+    { "@type": "ListItem", "position": 3, "name": "疾患別リハの起算日 早見表", "item": "https://reha-tool.jp/articles/kisanbi-hayamihyo.html" }
+  ]
+}
+</script>
+<style>
+@media (max-width: 640px) {
+  .kisanbi-table, .kisanbi-table tbody, .kisanbi-table tr, .kisanbi-table td { display: block; width: 100%; }
+  .kisanbi-table { border: none; background: none; }
+  .kisanbi-table thead { display: none; }
+  .kisanbi-table tr { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .kisanbi-table td { border-bottom: 1px solid var(--border); padding: 8px 12px; }
+  .kisanbi-table td:first-child { background: var(--accent); color: #fff; font-size: 14px; }
+  .kisanbi-table td:first-child::before { content: none; }
+  .kisanbi-table td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; color: var(--text3); margin-bottom: 2px; }
+  .kisanbi-table tr:last-child td { border-bottom: 1px solid var(--border); }
+  .kisanbi-table tr td:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+<nav class="global-nav rt-gnav">
+  <div class="nav-container">
+    <a class="rt-gnav-brand" href="/">
+      <img class="rt-gnav-logo" src="/img/rehatool-logo.png" alt="RehaTool">
+      <span class="rt-gnav-ja">リハツール</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#tools">評価ツール</a>
+      <a href="/articles/index.html">解説記事</a>
+      <a href="/about.html">サイトについて</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="site-name"><a href="../index.html">リハツール</a>｜解説記事</div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb"><span class="ad-no-print pr-mark" style="float:right;font-size:11px;color:#999;margin-left:8px;">PRを含みます</span>
+    <a href="../index.html">トップ</a> ＞ <a href="index.html">解説記事</a> ＞ 疾患別リハの起算日 早見表
+  </div>
+
+  <span class="tag">2026年6月施行</span>
+  <h1 class="article-title">疾患別リハの起算日 早見表｜算定日数・早期・初期・急性期・休日加算</h1>
+  <span class="updated">最終更新：2026年12月15日</span>
+
+  <div class="article-body">
+
+    <p>疾患別リハビリには、「いつから数えるか（起算日）」が違うものが5つあります。算定日数の上限、早期リハ加算、初期加算、急性期リハ加算、休日リハ加算です。しかも疾患によっても違います。このページは、告示の条文をもとに、5つの疾患 × 5つの項目を1枚にまとめた早見表です。</p>
+
+    <div class="note-box info">
+      <div class="note-title">📌 この記事の要点</div>
+      <ul>
+        <li><strong>起算日は、何を数えるかで別</strong>です。疾患別リハの算定日数・早期・初期・急性期・休日で、それぞれ起算日が違います。</li>
+        <li><strong>「発症等から7日目、または治療開始日の早いほう」は、心大血管・呼吸器の「加算」の起算日</strong>です。算定日数の150日・90日は、治療開始日から数えます。</li>
+        <li><strong>廃用症候群は、疾患別リハは「診断日」、加算は「廃用症候群に係る急性疾患等の発症」</strong>からです。同じ患者さんでも、数え始める日が別になります。</li>
+        <li><strong>「最初に診断された日」は、脳血管・運動器の疾患別リハ（算定日数）にだけ</strong>あります。加算には入っていません。</li>
+        <li><strong>早期リハ加算だけが「入院日」基準</strong>です（転院は前の病院の入院日）。</li>
+      </ul>
+    </div>
+
+    <h2>起算日の早見表（告示の条文より）</h2>
+    <p>各セルは、診療報酬の算定方法（厚生労働省告示）の注の文言にもとづきます。注の番号は、疾患別リハ＝注1、早期＝注2、初期＝注3、急性期＝注4、休日＝注5です。</p>
+
+    <div class="note-box info" style="margin-top:8px;">
+      <div class="note-title">⏱️ 早期リハ加算（注2）は、5疾患すべて共通</div>
+      入院した日から14日（転院は前の病院の入院日）。1〜3日目は60点、4日目以降は25点。くわしくは、下の「早期リハ加算の起算日」をご覧ください。
+    </div>
+
+    <table class="data-table kisanbi-table">
+      <thead>
+        <tr>
+          <th>疾患</th>
+          <th>疾患別リハ（算定日数・注1）</th>
+          <th>初期（注3）45点／急性期（注4）50点：各14日</th>
+          <th>休日（注5）25点：30日目まで</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="疾患"><strong>心大血管</strong></td>
+          <td data-label="疾患別リハ（算定日数）">治療開始日から<strong>150日</strong></td>
+          <td data-label="初期・急性期">発症・手術・急性増悪から7日目、または治療開始日の、いずれか早い日から</td>
+          <td data-label="休日">初期・急性期と同じ起算日から</td>
+        </tr>
+        <tr>
+          <td data-label="疾患"><strong>呼吸器</strong></td>
+          <td data-label="疾患別リハ（算定日数）">治療開始日から<strong>90日</strong></td>
+          <td data-label="初期・急性期">心大血管と同じ</td>
+          <td data-label="休日">初期・急性期と同じ起算日から</td>
+        </tr>
+        <tr>
+          <td data-label="疾患"><strong>脳血管疾患等</strong></td>
+          <td data-label="疾患別リハ（算定日数）">発症・手術・急性増悪、または最初に診断された日から<strong>180日</strong></td>
+          <td data-label="初期・急性期">発症・手術・急性増悪から</td>
+          <td data-label="休日">初期・急性期と同じ起算日から</td>
+        </tr>
+        <tr>
+          <td data-label="疾患"><strong>運動器</strong></td>
+          <td data-label="疾患別リハ（算定日数）">発症・手術・急性増悪、または最初に診断された日から<strong>150日</strong></td>
+          <td data-label="初期・急性期">発症・手術・急性増悪から</td>
+          <td data-label="休日">初期・急性期と同じ起算日から</td>
+        </tr>
+        <tr>
+          <td data-label="疾患"><strong>廃用症候群</strong></td>
+          <td data-label="疾患別リハ（算定日数）">廃用症候群の診断、または急性増悪から<strong>120日</strong></td>
+          <td data-label="初期・急性期">廃用症候群に係る急性疾患等の発症・手術・急性増悪、または廃用症候群の急性増悪から</td>
+          <td data-label="休日">初期・急性期と同じ起算日から</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--text3);">※ 加算の対象は、原則として入院中の患者です。脳卒中・大腿骨頸部骨折で退院した人の例外など、対象患者・除外条件の詳細は、<a href="souki-reha-kazan.html">早期リハ加算</a>・<a href="kyujitsu-reha-kazan.html">休日リハ加算</a>の記事で解説しています。<br>
+    ※ 算定日数を超えた場合の「1月13単位」の起算も、算定日数と同じ日から数えます（注6）。</p>
+
+    <h2>混同しやすい4つのポイント</h2>
+    <div class="note-box warn">
+      <div class="note-title">⚠️ 「同じ疾患なのに、起算日が違う」場面</div>
+      <ul>
+        <li><strong>心大血管・呼吸器：</strong>疾患別リハの算定日数（150日・90日）は「治療開始日」から。初期・急性期・休日の加算は「発症等から7日目、または治療開始日の、いずれか早い日」から。</li>
+        <li><strong>廃用症候群：</strong>疾患別リハ（120日）は「廃用症候群の診断」（または急性増悪）から。加算は「廃用症候群に係る急性疾患等の発症・手術・急性増悪」（または廃用症候群の急性増悪）から。<strong>7日目のルールではありません。</strong></li>
+        <li><strong>脳血管・運動器：</strong>「最初に診断された日」は、疾患別リハ（注1・注6）だけにあります。加算（注2〜注5）にはありません。</li>
+        <li><strong>早期リハ加算：</strong>5疾患すべて「入院した日」から14日です。疾患別リハの起算日とは別に数えます。</li>
+      </ul>
+    </div>
+
+    <h2>早期リハ加算の起算日（入院日基準）</h2>
+    <p>早期リハ加算は、令和8年度改定で、疾患の発症日などではなく「入院した日」が起算日になりました。転院した場合は、転院前の保険医療機関に入院した日です。疑義解釈（その6・問16、問17）では、次の上4つのケースが示されています。最後の行は、告示の注2に書かれた規定です。</p>
+    <table class="data-table">
+      <thead>
+        <tr><th>ケース</th><th>早期リハ加算の起算日</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>同一医療機関に継続入院中に別疾患が発症・急性増悪</td><td>起算日は変更しない（最初の入院日から14日間）</td></tr>
+        <tr><td>新たな疾患を契機に他院へ転院した場合</td><td><strong>転院日</strong>が新たな起算日になる</td></tr>
+        <tr><td>新たな疾患を契機に、退院後に再入院した場合</td><td><strong>再入院日</strong>が新たな起算日になる</td></tr>
+        <tr><td>外来で疾患別リハを受けていた患者が、入院の契機となった疾患で疾患別リハの起算日が切り替わって入院した場合</td><td><strong>入院日</strong>が起算日（対象疾患の要件を満たせば算定可）</td></tr>
+        <tr><td>脳血管・運動器の外来患者（地域連携診療計画加算を算定した脳卒中・大腿骨頸部骨折で退院した人）</td><td>退院前の入院日（注2）</td></tr>
+      </tbody>
+    </table>
+    <p>詳しくは<a href="souki-reha-kazan.html">早期リハビリテーション加算の解説</a>をご覧ください。</p>
+
+    <h2>日数の数え方</h2>
+    <p>起算日の数え方は、疑義解釈（その2・令和8年4月1日、問70）の例で確認できます。旧ルールの早期リハ加算の例ですが、次のように数えています。</p>
+    <ul>
+      <li>「7日目」は、発症日（急性増悪を生じた日）を1日目として数えます（例：5/21 → 5/27）。</li>
+      <li>起算日を1日目として数えます（例：起算日5/27の14日目は6/9）。</li>
+      <li>新ルールの早期リハ加算は、入院日（5/31）が起算日で、14日目は6/13です。</li>
+    </ul>
+    <div class="note-box info">
+      <div class="note-title">📌 確認できていないこと</div>
+      休日リハ加算の「30日目」の数え方を直接示した疑義解釈は、確認できていません。<a href="../santei-tool.html">算定日数ツール</a>では、起算日を1日目として計算しています（休日加算は起算日から30日目）。
+    </div>
+
+    <h2>起算日を自動で出す</h2>
+    <p><a href="../santei-tool.html">疾患別リハビリ算定日数ツール</a>では、発症日・手術日（または治療開始日）と入院日を入れると、算定日数の上限、早期リハ加算の期限、休日リハ加算の期限を、まとめて確認できます。</p>
+
+    <h2>参考資料・出典</h2>
+    <ul>
+      <li>診療報酬の算定方法（平成20年厚生労働省告示第59号。令和8年厚生労働省告示第69号による改正後）第2章第7部 リハビリテーション H000〜H003、H001-2（厚生労働省）<br>
+        <a href="https://www.mhlw.go.jp/web/t_doc?dataId=84aa9729&amp;dataType=0&amp;pageNo=12" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent);">https://www.mhlw.go.jp/web/t_doc?dataId=84aa9729&amp;dataType=0&amp;pageNo=12</a></li>
+      <li>診療報酬の算定方法の一部を改正する件（令和8年厚生労働省告示第69号）<br>
+        <a href="https://www.mhlw.go.jp/content/12400000/001686842.pdf" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent);">https://www.mhlw.go.jp/content/12400000/001686842.pdf</a></li>
+      <li>診療報酬の算定方法の一部改正に伴う実施上の留意事項について（令和8年3月5日 保医発0305第6号）医科点数表<br>
+        <a href="https://www.mhlw.go.jp/content/12400000/001776038.pdf" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent);">https://www.mhlw.go.jp/content/12400000/001776038.pdf</a></li>
+      <li>令和8年度診療報酬改定に関する疑義解釈資料（その2）（厚生労働省、2026年4月1日）問70（医－22〜23）<br>
+        <a href="https://www.mhlw.go.jp/content/12400000/001689076.pdf" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent);">https://www.mhlw.go.jp/content/12400000/001689076.pdf</a></li>
+      <li>令和8年度診療報酬改定に関する疑義解釈資料（その6）（厚生労働省、2026年5月22日）問16・17<br>
+        <a href="https://www.mhlw.go.jp/content/12400000/001703573.pdf" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent);">https://www.mhlw.go.jp/content/12400000/001703573.pdf</a></li>
+    </ul>
+    <p style="font-size:12px;color:var(--text3);">※ 2026年12月15日時点の告示・通知にもとづきます。通知・疑義解釈は随時追加・訂正されるため、実際の算定は最新の通知と、所属施設のルール・地方厚生局の見解をご確認ください。</p>
+
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:24px 0;font-size:14px;color:var(--text2);line-height:1.8;">
+この記事は、理学療法士（臨床25年目・認知症ケア専門士、病院リハビリテーション科長として勤務）が、臨床経験と厚生労働省等の一次資料をもとに執筆・監修しています。<br>
+経歴の詳細はこちら → <a href="../about.html" style="color:var(--accent);font-weight:700;text-decoration:none;">運営者について</a>｜<a href="../editorial-policy.html" style="color:var(--accent);font-weight:700;text-decoration:none;">編集方針</a>
+</div>
+
+  <div class="related-section">
+    <div class="section-title">関連ページ</div>
+    <a class="related-card" href="kyujitsu-reha-kazan.html">
+      <div class="related-name">休日リハビリテーション加算とは</div>
+      <div class="related-desc">新設25点/単位。算定要件・対象外患者・疾患別の起算日・廃用症候群の注意点を解説。</div>
+    </a>
+    <a class="related-card" href="souki-reha-kazan.html">
+      <div class="related-name">早期リハビリテーション加算とは</div>
+      <div class="related-desc">起算日が入院日に変更、3日以内60点・4日目以降25点に統一。転院時の数え方も解説。</div>
+    </a>
+    <a class="related-card" href="../santei-tool.html">
+      <div class="related-name">疾患別リハビリ算定日数ツール</div>
+      <div class="related-desc">入院日・発症日を入れるだけで、早期リハ加算と休日リハ加算の期限、算定上限日数を自動計算。</div>
+    </a>
+  </div>
+
+  <footer class="rt-footer rt-footer-v2">
+    <div class="rt-footer-inner">
+      <div class="rt-footer-group">
+        <p class="rt-footer-title">評価ツール</p>
+        <ul>
+          <li><a href="/fim-tool.html">FIM評価ツール</a></li>
+          <li><a href="/bi-tool.html">BI評価ツール</a></li>
+          <li><a href="/walk-tool.html">歩行評価ツール</a></li>
+          <li><a href="/balance-tool.html">バランス評価ツール</a></li>
+          <li><a href="/hdsr-tool.html">HDS-R評価ツール</a></li>
+          <li><a href="/santei-tool.html">算定日数ツール</a></li>
+          <li><a href="/seikatsu-tool.html">生活機能チェック</a></li>
+          <li><a href="/kyoumi-tool.html">興味・関心チェック</a></li>
+          <li><a href="/kihon-checklist.html">基本チェックリスト</a></li>
+          <li><a href="/keikakusho-tool.html">リハ総合実施計画書</a></li>
+        </ul>
+      </div>
+      <div class="rt-footer-group">
+        <p class="rt-footer-title">解説</p>
+        <ul>
+          <li><a href="/articles/index.html#cat-iryo">医療（診療報酬）</a></li>
+          <li><a href="/articles/index.html#cat-kaigo">介護（介護報酬）</a></li>
+          <li><a href="/articles/index.html#cat-other">その他</a></li>
+          <li><a href="/about.html">運営者について</a></li>
+        </ul>
+      </div>
+      <div class="rt-footer-group">
+        <p class="rt-footer-title">サイト情報</p>
+        <ul>
+          <li><a href="/">トップ</a></li>
+          <li><a href="/contact.html">お問い合わせ</a></li>
+          <li><a href="/terms.html">利用規約</a></li>
+          <li><a href="/privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rt-footer-brand">
+      <a class="rt-footer-brand-link" href="/">
+        <img class="rt-footer-logo" src="/img/rehatool-logo.png" alt="RehaTool">
+        <span class="rt-footer-ja">リハツール</span>
+      </a>
+      <p class="rt-footer-tagline">評価ツールと制度解説</p>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
