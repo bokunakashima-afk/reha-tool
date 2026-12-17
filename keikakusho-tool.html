@@ -414,6 +414,11 @@ body.summary-preview-mode #summary-preview-overlay {
       </div>
 
       <div class="field-row">
+        <label class="field-label">作成日<span class="cell-ref">AF2</span></label>
+        <input type="date" id="sk-sakusei-date">
+      </div>
+
+      <div class="field-row">
         <label class="field-label">性別<span class="cell-ref">Q4/S4</span></label>
         <div class="radio-group" id="g-sex">
           <div class="chip" data-val="男">男性</div>
@@ -2027,6 +2032,27 @@ async function exportXlsx() {
     log.push('AH87 説明者');
   }
 
+  // タイトル行（2行目）の右に「作成日」を置く。タイトルの結合はA2:AE2に縮め、右側AF2:AN2を作成日にする
+  {
+    const titleCell = ws.getCell('A2');
+    const titleFont = titleCell.font, titleAlign = titleCell.alignment;
+    try { ws.unMergeCells('A2:AN2'); } catch (e) {}
+    ws.mergeCells('A2:AE2');
+    ws.mergeCells('AF2:AN2');
+    titleCell.font = titleFont; titleCell.alignment = titleAlign;
+    const sd = gv('sk-sakusei-date');
+    const c = ws.getCell('AF2');
+    if (sd) {
+      const d = new Date(sd);
+      c.value = '作成日　' + d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+      log.push('AF2 作成日：' + sd);
+    } else {
+      c.value = '作成日　　　　年　　月　　日';
+    }
+    c.font = { name: titleFont && titleFont.name, size: 10 };
+    c.alignment = { vertical: 'middle', horizontal: 'right' };
+  }
+
   // ===== 様式のチェック欄（□）を再現：選んだものは「☑」、選ばなかったものは「□」を書く =====
   // ExcelJSの書き出しで様式のチェックボックス図形が消えるため、文字の□／☑で置き換える。
   {
@@ -2336,6 +2362,8 @@ function restoreFormFromSheet(ws) {
   const y = cellText(ws, 'R87'), m = cellText(ws, 'V87'), d = cellText(ws, 'Y87');
   if (y && m && d) setInputVal('sk-setsumei-date', `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`);
   setInputVal('sk-setsumeisha', cellText(ws, 'AH87'));
+  const sk = /作成日\s*(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(cellText(ws, 'AF2') || '');
+  if (sk) setInputVal('sk-sakusei-date', `${sk[1]}-${String(sk[2]).padStart(2,'0')}-${String(sk[3]).padStart(2,'0')}`);
 }
 
 // ===== ⑪ 退院時サマリー =====
