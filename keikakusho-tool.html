@@ -2034,12 +2034,15 @@ async function exportXlsx() {
 
   // タイトル行（2行目）の右に「作成日」を置く。タイトルの結合はA2:AE2に縮め、右側AF2:AN2を作成日にする
   {
+    // タイトルは用紙の中央（列の左右対称：J〜AE）に置き、作成日は右端のAF〜ANに置く
     const titleCell = ws.getCell('A2');
-    const titleFont = titleCell.font, titleAlign = titleCell.alignment;
+    const titleFont = titleCell.font, titleAlign = titleCell.alignment, titleVal = titleCell.value;
     try { ws.unMergeCells('A2:AN2'); } catch (e) {}
-    ws.mergeCells('A2:AE2');
+    titleCell.value = null;
+    ws.mergeCells('J2:AE2');
     ws.mergeCells('AF2:AN2');
-    titleCell.font = titleFont; titleCell.alignment = titleAlign;
+    const tc = ws.getCell('J2');
+    tc.value = titleVal; tc.font = titleFont; tc.alignment = titleAlign;
     const sd = gv('sk-sakusei-date');
     const c = ws.getCell('AF2');
     if (sd) {
