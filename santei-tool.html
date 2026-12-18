@@ -921,7 +921,7 @@ li a[href^="http"] {
 
     <h2 class="info-title">このツールについて</h2>
 
-    <p class="info-text">疾患別リハビリ算定日数ツールは、医療保険における疾患別リハビリテーションの算定上限日数と、13単位制限が開始される日付を自動で計算するツールです。発症日または手術日を入力するだけで、今日時点の残り日数をすぐに確認できます。入院日を入力すると、早期リハビリテーション加算（入院から14日目まで）の期限も確認できます。さらに休日リハビリテーション加算（起算日から30日目まで）の期限も同時に表示します。複数患者の一括管理にも対応しています。</p>
+    <p class="info-text">疾患別リハビリ算定日数ツールは、医療保険における疾患別リハビリテーションの算定上限日数と、13単位制限が開始される日付を自動で計算するツールです。発症日または手術日を入力するだけで、今日が起算日から何日目かをすぐに確認できます。入院日を入力すると、早期リハビリテーション加算（入院から14日目まで）の期限も確認できます。さらに休日リハビリテーション加算（起算日から30日目まで）の期限も同時に表示します。複数患者の一括管理にも対応しています。</p>
 
 
 
@@ -1576,6 +1576,9 @@ function addonNote(hasEarly, hasHoliday) {
 
 
 
+// 'YYYY-MM-DD' を日本時間の0時として読む（new Date('YYYY-MM-DD') はUTC扱いになり、9時間ずれて日数が1日ずれるため）
+function parseYmdLocal(v) { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); }
+
 function calcAll() {
 
   const today = new Date();
@@ -1652,13 +1655,13 @@ function calcAll() {
 
     if (onsetVal) {
 
-      baseDate = new Date(onsetVal);
+      baseDate = parseYmdLocal(onsetVal);
 
       baseLabel = '発症日基準';
 
       if (startVal) {
 
-        const start = new Date(startVal);
+        const start = parseYmdLocal(startVal);
 
         startDiff = Math.floor((start - baseDate) / (1000 * 60 * 60 * 24));
 
@@ -1668,7 +1671,7 @@ function calcAll() {
 
     } else {
 
-      baseDate = new Date(startVal);
+      baseDate = parseYmdLocal(startVal);
 
       baseLabel = 'リハ開始日基準（目安）';
 
@@ -1684,9 +1687,14 @@ function calcAll() {
 
     const diffMs = limitDate - today;
 
-    const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
 
     const passed = diffDays <= 0;
+    // 起算日を1日目として、今日が何日目か
+    const dayNo = Math.round((today - baseDate) / (1000 * 60 * 60 * 24)) + 1;
+    const dayNoText = dayNo < 1 ? '起算日前'
+      : passed ? `${dayNo}日目（${limit}日を超過・13単位制限中）`
+      : `${dayNo}日目（${limit}日中）`;
 
 
 
@@ -1730,9 +1738,9 @@ function calcAll() {
 
           <div class="result-row">
 
-            <span class="rl">今日時点の残り日数</span>
+            <span class="rl">今日で</span>
 
-            <span class="rv mono ${passed ? 'warn' : 'ok'}">${passed ? '超過 ' + Math.abs(diffDays) + '日' : diffDays + '日'}</span>
+            <span class="rv mono ${passed ? 'warn' : 'ok'}">${dayNoText}</span>
 
           </div>
 
